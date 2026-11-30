@@ -4,5 +4,5 @@
   Örnek: 'https://proje-adi-default-rtdb.europe-west1.firebasedatabase.app'
 */
 window.APP_CONFIG = {
-  syncUrl: '',
+  syncUrl: 'https://fit-gunluk-default-rtdb.europe-west1.firebasedatabase.app',
 };
