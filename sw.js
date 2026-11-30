@@ -1,6 +1,6 @@
 // Önce ağ, olmazsa önbellek: çevrimiçiyken program güncellemeleri hemen gelir,
 // çevrimdışıyken uygulama son hâliyle açılır.
-const CACHE = 'fit-gunluk-v7';
+const CACHE = 'fit-gunluk-v8';
 const SHELL = [
   './',
   'index.html',
@@ -32,8 +32,10 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
 
+  // no-cache: tarayıcının kendi önbelleğini atlayıp sunucuya sorar (değişmediyse 304 döner).
+  // Böylece program güncellemeleri sunucunun 10 dakikalık önbellek süresini beklemez.
   event.respondWith(
-    fetch(req)
+    fetch(req, { cache: 'no-cache' })
       .then((res) => {
         if (res.ok) {
           const copy = res.clone();
