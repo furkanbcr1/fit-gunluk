@@ -50,6 +50,7 @@
     calDate: todayStr(),
     calKind: 'w',
     calWho: 'me',
+    calHidden: store.get('fg.calHidden', false) === true,
     theme: store.get('fg.theme', 'auto'),
     weights: store.get('fg.weights', {}),
     shop: store.get('fg.shop', {}),
@@ -655,14 +656,17 @@
       </div>` : '';
 
     return `
-      <header class="top"><div><h1>Takvim</h1></div></header>
+      <header class="top">
+        <div><h1>Takvim</h1></div>
+        <button type="button" class="chip" data-act="cal-toggle" aria-expanded="${!state.calHidden}">${state.calHidden ? 'Takvimi göster' : 'Takvimi gizle'}</button>
+      </header>
       ${whoSeg}
       <div class="stats">
         <div class="card stat"><b>${streak(who)}</b><span><i class="dotc hafta" aria-hidden="true"></i>gün seri</span></div>
         <div class="card stat"><b>${wFull}/${wDays}</b><span><i class="dotc spor" aria-hidden="true"></i>spor günü</span></div>
         <div class="card stat"><b>${dFull}/${dDays}</b><span><i class="dotc diyet" aria-hidden="true"></i>diyet günü</span></div>
       </div>
-      <section class="card">
+      ${state.calHidden ? '' : `<section class="card">
         <div class="month-head">
           <button type="button" class="icon-btn" data-act="cal-prev" aria-label="Önceki ay">${ARROW_L}</button>
           <h2>${MONTHS[m]} ${y}</h2>
@@ -675,7 +679,7 @@
           <span><i class="pip diyet lvl-part"></i>Yarım</span>
           <span><i class="pip diyet lvl-none"></i>Yapılmadı</span>
         </div>
-      </section>
+      </section>`}
       ${dayDetail(who, state.calDate)}`;
   }
 
@@ -1030,6 +1034,11 @@
       }
       case 'cal-day': state.calDate = el.dataset.date; render(); break;
       case 'cal-kind': state.calKind = el.dataset.kind; render(); break;
+      case 'cal-toggle':
+        state.calHidden = !state.calHidden;
+        store.set('fg.calHidden', state.calHidden); // tercih bu telefonda hatırlanır
+        render();
+        break;
       case 'open-day':
         state.date = state.calDate;
         state.tab = 'today';

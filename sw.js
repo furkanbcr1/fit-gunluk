@@ -1,6 +1,6 @@
 // Önce ağ, olmazsa önbellek: çevrimiçiyken program güncellemeleri hemen gelir,
 // çevrimdışıyken uygulama son hâliyle açılır.
-const CACHE = 'fit-gunluk-v8';
+const CACHE = 'fit-gunluk-v9';
 const SHELL = [
   './',
   'index.html',
