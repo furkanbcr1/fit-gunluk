@@ -609,13 +609,25 @@
     }
 
     return `
-      <section class="card day-detail">
-        <div class="card-head">
+      <section class="card day-detail${state.calHidden ? ' no-head' : ''}">
+        ${state.calHidden ? '' : `<div class="card-head">
           <h2>${d.getDate()} ${MONTHS[d.getMonth()]}, ${DAY_NAMES[d.getDay()]}</h2>
           ${date === today ? '<span class="badge">Bugün</span>' : ''}
-        </div>
+        </div>`}
         ${body}
       </section>`;
+  }
+
+  // Takvim gizliyken günü değiştirmek ve hangi günde olunduğunu görmek için küçük şerit.
+  // Tarih burada yazdığı için gün kartının kendi başlığı gizlenir.
+  function dayBar(date) {
+    const d = parseDate(date);
+    return `
+      <div class="day-bar" role="group" aria-label="Gün">
+        <button type="button" class="day-bar-btn" data-act="cal-step" data-step="-1" aria-label="Önceki gün">${ARROW_L}</button>
+        <span class="day-bar-date">${d.getDate()} ${MONTHS[d.getMonth()]}, ${DAY_NAMES[d.getDay()]}${date === todayStr() ? '<span class="badge">Bugün</span>' : ''}</span>
+        <button type="button" class="day-bar-btn" data-act="cal-step" data-step="1" aria-label="Sonraki gün">${ARROW_R}</button>
+      </div>`;
   }
 
   function renderCalendar() {
@@ -666,7 +678,7 @@
         <div class="card stat"><b>${wFull}/${wDays}</b><span><i class="dotc spor" aria-hidden="true"></i>spor günü</span></div>
         <div class="card stat"><b>${dFull}/${dDays}</b><span><i class="dotc diyet" aria-hidden="true"></i>diyet günü</span></div>
       </div>
-      ${state.calHidden ? '' : `<section class="card">
+      ${state.calHidden ? dayBar(state.calDate) : `<section class="card">
         <div class="month-head">
           <button type="button" class="icon-btn" data-act="cal-prev" aria-label="Önceki ay">${ARROW_L}</button>
           <h2>${MONTHS[m]} ${y}</h2>
@@ -1034,6 +1046,11 @@
       }
       case 'cal-day': state.calDate = el.dataset.date; render(); break;
       case 'cal-kind': state.calKind = el.dataset.kind; render(); break;
+      case 'cal-step':
+        state.calDate = addDays(state.calDate, Number(el.dataset.step) < 0 ? -1 : 1);
+        state.month = null; // takvim yeniden açılınca seçili günün ayı görünsün
+        render();
+        break;
       case 'cal-toggle':
         state.calHidden = !state.calHidden;
         store.set('fg.calHidden', state.calHidden); // tercih bu telefonda hatırlanır

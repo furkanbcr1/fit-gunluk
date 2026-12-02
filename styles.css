@@ -494,6 +494,46 @@ ul { list-style: none; }
 .pip.lvl-full { background: var(--k, var(--muted)); }
 .day.is-future .pip { visibility: hidden; }
 
+/* Takvim gizliyken gün değiştirme şeridi */
+.day-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  border-radius: 999px;
+  padding: 4px;
+  margin-bottom: 12px;
+}
+.day-bar-btn {
+  appearance: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--soft);
+  display: grid;
+  place-items: center;
+  flex: none;
+  cursor: pointer;
+}
+.day-bar-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.day-bar-btn:active { transform: scale(0.94); }
+.day-bar-date {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.day-detail.no-head .seg { margin-top: 0; }
+.day-detail.no-head > .empty:first-child { padding-top: 0; }
+
 .legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 14px; color: var(--muted); font-size: 13px; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 
